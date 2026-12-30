@@ -2,6 +2,8 @@
 
 RoadRescue connects drivers, mechanics and administrators. A driver requests help by address or GPS pin. An approved mechanic accepts the job, shares a location during service, and enters the final cost. The driver can report paying cash and leave one review. The assigned mechanic confirms receipt.
 
+## Project structure
+
 | Folder | Contents |
 | --- | --- |
 | `frontend/` | React Native app using Expo SDK 58 for Android, iOS and web with Expo Router, TypeScript, Zustand and client tests |
@@ -9,6 +11,21 @@ RoadRescue connects drivers, mechanics and administrators. A driver requests hel
 | `ai-models/` | FastAPI, vehicle image classifier, audio and text rules, face detection and comparison. See [model notes](ai-models/models/README.md). |
 
 This is a source delivery. Keep the included Firebase client identifiers for the existing project or replace all client configuration together for a new project.
+
+## Contents
+
+- [First run on Windows](#first-run-on-windows)
+  - [Domain email OTP](#domain-email-otp)
+  - [Start three terminals](#start-three-terminals)
+  - [Windows Android build notes](#windows-android-build-notes)
+  - [Reproduce the Android emulator APK](#reproduce-the-android-emulator-apk)
+- [Try the app locally without SMS](#try-the-app-locally-without-sms)
+- [Firebase phone login and local verification](#firebase-phone-login-and-local-verification)
+- [Safepay test checkout](#safepay-test-checkout)
+- [Tests and builds](#tests-and-builds)
+  - [Verification record](#verification-record)
+  - [Phase 01 coverage and handoff](#phase-01-coverage-and-handoff)
+- [Delivery and deployment](#delivery-and-deployment)
 
 ## First run on Windows
 
@@ -188,6 +205,3 @@ The 288 automated tests use Node 24 and Python 3.14. The demo launcher also pass
 - Keep `.env`, service accounts, private uploads, development caches and build outputs out of source deliveries.
 
 Developed by Intsaar Amjad · Software Engineering Final Year Project
-
-#   F Y P  
- 
