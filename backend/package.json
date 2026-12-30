@@ -1,0 +1,27 @@
+{
+  "name": "roadrescue_backend",
+  "version": "1.0.0",
+  "description": "Backend API server for RoadRescue AI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "smtp:check": "node scripts/checkSmtp.js",
+    "test": "node --test test/*.test.js test/unit/*.unit.test.js",
+    "test:firebase": "firebase emulators:exec --only auth --project demo-roadrescue \"node --test test/firebase.integration.cjs\"",
+    "demo:android": "npx --yes firebase-tools@14.22.0 emulators:exec --only auth --project demo-roadrescue \"node scripts/demo.cjs --android\"",
+    "demo": "npx --yes firebase-tools@14.22.0 emulators:exec --only auth --project demo-roadrescue \"node scripts/demo.cjs\""
+  },
+  "dependencies": {
+    "@sfpy/node-core": "0.4.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.22.3",
+    "firebase-admin": "^14.5.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.14.1",
+    "multer": "^2.5.0",
+    "nodemailer": "^11.4.1",
+    "socket.io": "^4.8.4"
+  }
+}

@@ -1,0 +1,9 @@
+fastapi==0.115.0
+uvicorn==0.30.6
+python-multipart==0.0.37
+av==19.1.0
+pillow>=10.4.0
+numpy>=1.26.4
+ai-edge-litert==2.4.1
+opencv-contrib-python-headless>=4.11.0.86
+httpx>=0.27.0

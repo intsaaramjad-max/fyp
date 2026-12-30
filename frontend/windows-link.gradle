@@ -1,0 +1,9 @@
+allprojects { project ->
+  ['com.android.application', 'com.android.library'].each { plugin ->
+    project.pluginManager.withPlugin(plugin) {
+      def args = project.android.defaultConfig.externalNativeBuild.cmake.arguments
+      args.add('-DCMAKE_SHARED_LINKER_FLAGS=--driver-mode=g++')
+      if (project.path == ':app') args.add('-DCMAKE_OBJECT_PATH_MAX=220')
+    }
+  }
+}

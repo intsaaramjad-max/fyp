@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "986641048475",
+    "project_id": "roadrescue-ai",
+    "storage_bucket": "roadrescue-ai.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:986641048475:android:123e68e680d25e7093b73e",
+        "android_client_info": {
+          "package_name": "com.intsaar.roadrescue"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDQJvS0BWTjRxPt2g30fA6_ALlMojgIi1g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,68 @@
+import type { Fuel, Transmission } from '@/store/onboardingStore';
+
+export type EmergencyContact = { id: string; name: string; relation: string; phone: string };
+
+export type VehicleRow = {
+  id: string;
+  vehicleType: string;
+  make: string;
+  model: string;
+  plateNumber: string;
+  year: string;
+  fuel: Fuel | '';
+  transmission: Transmission | '';
+  isPrimary: boolean;
+};
+export type User = {
+  id: string;
+  role: 'DRIVER' | 'MECHANIC' | 'ADMIN';
+  fullName: string;
+  email: string;
+  phone: string;
+  city: string;
+  vehicles: VehicleRow[];
+  phoneVerified?: boolean;
+  privacySettings?: { twoFactorEnabled: boolean };
+  autoAccept?: boolean;
+  isAvailable: boolean;
+  isActive: boolean;
+  specialization?: string;
+  workshopName: string;
+  cnicNumber: string;
+  verificationStatus: string;
+  servicesOffered: { id: string; title: string; enabled: boolean }[];
+  documents?: { license?: string; utilityBill?: string; uploadedAt?: string; cnicFront?: string; workshopPics?: string[] };
+  biometricMatchStatus?: string;
+  faceVerified?: boolean;
+  createdAt: string;
+};
+export type Point = { latitude: number; longitude: number };
+export type Job = {
+  id: string;
+  serviceType: string;
+  createdAt: string;
+  completedAt?: string;
+  notes?: string;
+  status: 'PENDING' | 'ACCEPTED' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
+  location: Partial<Point> & { address?: string };
+  mechanicLocation?: Point & { updatedAt?: string };
+  mechanicId?: string;
+  mechanicPhone?: string;
+  driverPaidAt?: string;
+  receivedAt?: string;
+  arrivedAt?: string;
+  repairCharge?: number;
+  distanceCharge?: number;
+  repairSummary?: string;
+  mechanicName?: string;
+  driverName?: string;
+  driverId: string;
+  driverPhone?: string;
+  vehicleDetails?: { make?: string; model?: string; plate?: string } | string;
+  sandboxVerified?: boolean;
+  paymentStatus: string;
+  cost: string;
+  totalAmount: number;
+  securityFee: number;
+  distanceKm?: number;
+};
