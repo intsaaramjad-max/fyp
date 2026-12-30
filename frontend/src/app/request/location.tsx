@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import { locate } from '@/services/location';
 import { useAction } from '@/hooks/useResource';
 import { Ionicons } from '@expo/vector-icons';
@@ -8,9 +9,11 @@ import { AppText } from '@/components/AppText';
 import { BottomSheet } from '@/components/BottomSheet';
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
+import { LocationMap } from '@/components/LocationMap';
 
 import { Screen } from '@/components/Screen';
 import { StepProgress } from '@/components/StepProgress';
+import type { Point } from '@/services/types';
 import { useRequestStore, type VehicleSpot } from '@/store/requestStore';
 import { fonts, radius, spacing, useColors, useStyles, type Palette } from '@/theme';
 import { useT } from '@/i18n';
@@ -25,6 +28,7 @@ export default function LocationScreen() {
   const router = useRouter();
   const { busy, run } = useAction();
   const { point, landmark, spot, patch } = useRequestStore();
+  const handleSelectPoint = useCallback((next: Point) => patch({ point: next }), [patch]);
 
   return (
     <Screen headerTitle="Request help" headerSubtitle="Step 3 of 4 · Location">
@@ -32,11 +36,20 @@ export default function LocationScreen() {
         <StepProgress step={3} />
       </View>
 
-      <Button
-        title="Use current location"
-        loading={busy}
-        onPress={() => run(async () => patch({ point: await locate() }))}
-      />
+      <View style={styles.mapWrap}>
+        <LocationMap point={point} onSelect={handleSelectPoint} />
+        <AppText variant="caption" style={styles.mapHint}>
+          Tap on the map to drop a pin or use GPS
+        </AppText>
+      </View>
+
+      <View style={styles.locateBtn}>
+        <Button
+          title="Use current location"
+          loading={busy}
+          onPress={() => run(async () => patch({ point: await locate() }))}
+        />
+      </View>
 
       <BottomSheet>
         <View style={styles.addressRow}>
@@ -91,6 +104,9 @@ const createStyles = (colors: Palette) =>
   StyleSheet.create({
     flex: { flex: 1 },
     progress: { paddingHorizontal: spacing.lg, paddingBottom: spacing.md },
+    mapWrap: { flex: 1, minHeight: 240, gap: spacing.xs, marginBottom: spacing.md },
+    mapHint: { textAlign: 'center', color: colors.textMuted },
+    locateBtn: { marginBottom: spacing.md },
     addressRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
     pin: {
       width: 36,

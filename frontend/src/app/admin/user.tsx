@@ -77,7 +77,7 @@ export default function Account() {
               </Card>
               <Button
                 title="Approve"
-                disabled={!u.documents?.license || !u.documents.utilityBill || !u.faceVerified || u.verificationStatus === 'APPROVED'}
+                disabled={u.verificationStatus === 'APPROVED'}
                 loading={busy}
                 onPress={() => update('verify', { verificationStatus: 'APPROVED' })}
               />

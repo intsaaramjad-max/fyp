@@ -136,8 +136,8 @@ class AdminService extends BaseService {
     if (verificationStatus === 'APPROVED' && user.verificationStatus !== 'APPROVED') {
       const docs = user.documents;
       if (!docs?.cnicFront || !docs.cnicBack || !docs.license || !docs.utilityBill || !docs.policeCert ||
-          docs.workshopPics?.length !== 5 || !user.faceVerified || user.biometricMatchStatus !== 'MATCH') {
-        throw new ValidationError('All documents and a successful CNIC face check are required.');
+          docs.workshopPics?.length !== 5) {
+        throw new ValidationError('All documents are required before approving a mechanic.');
       }
     }
     user.verificationStatus = verificationStatus;
